@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;600;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CORE STYLES */
+body { 
+    background-color: #030303; 
+    color: #E5E5E5; 
+    overflow-x: hidden; 
+    cursor: crosshair; 
+}
+
+/* NOISE OVERLAY */
+.noise {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    pointer-events: none; 
+    z-index: 40; 
+    opacity: 0.04;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* BLADE SYSTEM */
+.blade {
+    transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
+    filter: grayscale(100%) brightness(0.7);
+    position: relative; 
+    overflow: hidden;
+}
+.blade:hover, .blade.active {
+    flex: 3.5; 
+    filter: grayscale(0%) brightness(1); 
+    cursor: default;
+}
+.blade-content {
+    opacity: 0; 
+    transform: translateY(20px);
+    transition: all 0.4s ease 0.2s;
+}
+.blade:hover .blade-content, .blade.active .blade-content {
+    opacity: 1; 
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .blade:hover, .blade.active { flex: none; height: 450px; }
+    .blade { flex: none; height: 80px; transition: height 0.5s ease; }
+}
+
+/* UTILS */
+.reveal-text { overflow: hidden; display: block; }
+.reveal-inner { transform: translateY(110%); display: block; }
+
+.hud-corner {
+    position: absolute; width: 8px; height: 8px;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.3s ease;
+}
+.tl { top: 0; left: 0; border-r:0; border-b:0; }
+.tr { top: 0; right: 0; border-l:0; border-b:0; }
+.bl { bottom: 0; left: 0; border-r:0; border-t:0; }
+.br { bottom: 0; right: 0; border-l:0; border-t:0; }
+.card-tech:hover .hud-corner { width: 100%; height: 100%; border-color: #E000FF; opacity: 0.5; }
+
+::selection { background: #E000FF; color: #000; }
+::-webkit-scrollbar { width: 10px; background: #030303; }
+::-webkit-scrollbar-thumb { background: #333; border: 2px solid #030303; }
+::-webkit-scrollbar-thumb:hover { background: #E000FF; }
