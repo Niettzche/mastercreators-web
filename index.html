@@ -5,9 +5,22 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mastercreators</title>
+    <link rel="stylesheet" href="https://hivafilesdev.blob.core.windows.net/$web/webchat/v1/webchat-widget.css">
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script src="https://hivafilesdev.blob.core.windows.net/$web/webchat/v1/hiva-webchat.umd.js"></script>
+
+    <script>
+      hiva('init', {
+        integrationId: '9d322a48-5916-47a3-b41b-fd71257bfff0',
+        apiUrl: 'https://hiva-dev-g8hwfcbqh9gbenfg.eastus2-01.azurewebsites.net',
+        theme: {
+          primaryColor: '#d6d6d6',
+          position: 'bottom-left'
+        }
+      });
+    </script>
   </body>
 </html>
